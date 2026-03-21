@@ -23,9 +23,28 @@ public class CanardFeu extends CanardDeCombat {
     }
 
     @Override
+    public double etreAttaqueePar(CanardFeu attaquant) {
+        return 0.5;
+    }
+
+    @Override
+    public double etreAttaqueePar(CanardEau attaquant) {
+        return 2.0;
+    }
+
+    @Override
+    public double etreAttaqueePar(CanardPlante attaquant) {
+        return 0.5;
+    }
+
+    @Override
     public void attaquer(CanardDeCombat cible) {
-        int degatsFinaux = (int) (this.getAtk() * this.intensiteFlamme);
-        System.out.println(this.getSurnom() + " attaque " + cible.getSurnom() + " avec ses flammes !");
+        double mult = cible.etreAttaqueePar(this);
+
+        int degatsFinaux = (int) (this.getAtk() * this.intensiteFlamme * mult);
+
+        System.out.println(this.getSurnom() + " attaque " + cible.getSurnom() + " avec ses flammes ! (Multiplicateur: x"
+                + mult + ")");
         cible.subirDegats(degatsFinaux);
     }
 

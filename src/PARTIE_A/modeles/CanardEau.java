@@ -10,7 +10,7 @@ public class CanardEau extends CanardDeCombat {
     }
 
     public CanardEau(String surnom) {
-        this(surnom, 110, 12, 50); 
+        this(surnom, 110, 12, 50);
     }
 
     @Override
@@ -18,10 +18,31 @@ public class CanardEau extends CanardDeCombat {
         return "Eau";
     }
 
+    
+    @Override
+    public double etreAttaqueePar(CanardFeu attaquant) {
+        return 0.5;
+    }
+
+    @Override
+    public double etreAttaqueePar(CanardEau attaquant) {
+        return 0.5;
+    }
+
+    @Override
+    public double etreAttaqueePar(CanardPlante attaquant) {
+        return 2.0;
+    }
+
+    
     @Override
     public void attaquer(CanardDeCombat cible) {
-        System.out.println("Jet d'eau(pression: " + this.pressionJet + ")!");
-        cible.subirDegats(this.getAtk());
+        double mult = cible.etreAttaqueePar(this);
+        int degatsFinaux = (int) (this.getAtk() * mult);
+
+        System.out.println("Jet d'eau(pression: " + this.pressionJet + ") sur " + cible.getSurnom()
+                + " ! (Multiplicateur: x" + mult + ")");
+        cible.subirDegats(degatsFinaux);
     }
 
     @Override

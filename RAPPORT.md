@@ -25,3 +25,13 @@ L'architecture repose sur un polymorphisme d'héritage.
  L'utilisation stricte du chaînage de constructeurs 
 this() couplée à l'appel de la classe mère super() cela va garantir qu'aucune donnée d'initialisation
  n'est dupliquée entre les classes.
+
+
+ ## Réflexion R2 : Le piège de la résolution statique - Partie A.3
+
+Le constat :
+L'approche naïve consistant à surcharger `getMultiplicateur` dans la classe attaquante échoue à la compilation. 
+
+Dans la méthode `attaquer(CanardDeCombat cible)`, le type déclaré de la cible est `CanardDeCombat`. apres  la phase de compilation, Java utilise la résolution statique pour trouver la méthode surchargée correspondante. mais, aucune méthode `getMultiplicateur(CanardDeCombat)` n'existe. 
+Le compilateur ignore le type réel de l'objet à l'exécution résolution dynamique. 
+La surcharge ou choix des paramètresse se fait à la compilation, mais à la redéfinition ou le choix de l'objet qui exécute la méthode, se fait à l'exécution.

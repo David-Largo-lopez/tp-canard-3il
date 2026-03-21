@@ -27,4 +27,29 @@ public class CanardPlante extends CanardDeCombat {
     public String toString() {
         return super.toString();
     }
+
+    @Override
+    public double etreAttaqueePar(CanardFeu attaquant) {
+        return 2.0;
+    }
+
+    @Override
+    public double etreAttaqueePar(CanardEau attaquant) {
+        return 0.5;
+    }
+
+    @Override
+    public double etreAttaqueePar(CanardPlante attaquant) {
+        return 0.5;
+    }
+
+    @Override
+    public void attaquer(CanardDeCombat cible) {
+        double mult = cible.etreAttaqueePar(this);
+        int degatsFinaux = (int) (this.getAtk() * mult);
+
+        System.out.println(this.getSurnom() + " attaque " + cible.getSurnom() + " avec ses lianes ! (Multiplicateur: x"
+                + mult + ")");
+        cible.subirDegats(degatsFinaux);
+    }
 }

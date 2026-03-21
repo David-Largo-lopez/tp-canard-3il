@@ -91,5 +91,23 @@ public abstract class CanardDeCombat {
         }
     }
 
+    // Méthodes de double dispatch
+
+    public double etreAttaqueePar(CanardFeu attaquant) {
+        return 1.0;
+    }
+
+    public double etreAttaqueePar(CanardEau attaquant) {
+        return 1.0;
+    }
+
+    public double etreAttaqueePar(CanardPlante attaquant) {
+        return 1.0;
+    }
+
+    public double etreAttaqueePar(CanardClassique attaquant) {
+        return 1.0;
+    }
+
     
 }

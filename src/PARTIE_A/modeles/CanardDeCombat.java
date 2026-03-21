@@ -1,4 +1,4 @@
-package modeles;
+package PARTIE_A.modeles;
 
 public abstract class CanardDeCombat {
     // Attributs privés d'instance
@@ -84,4 +84,12 @@ public abstract class CanardDeCombat {
         System.out.println(this.surnom + " attaque " + cible.getSurnom() + " !");
         cible.subirDegats(this.atk);
     }
+    
+    protected void soignerDe(int montant) {
+        if (montant > 0) {
+            this.pvActuels = Math.min(this.pvMax, this.pvActuels + montant);
+        }
+    }
+
+    
 }

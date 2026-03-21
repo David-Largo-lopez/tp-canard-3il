@@ -1,6 +1,9 @@
 package PARTIE_A.modeles;
 
-public abstract class CanardDeCombat {
+import PARTIE_A.interfaces.Combattant;
+import PARTIE_A.interfaces.Soignable;
+
+public abstract class CanardDeCombat implements Soignable, Combattant {
     // Attributs privés d'instance
     private final String nom;
     private String surnom;

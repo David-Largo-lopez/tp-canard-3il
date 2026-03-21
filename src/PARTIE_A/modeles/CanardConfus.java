@@ -1,4 +1,4 @@
-package PARTIE_A.modeles; 
+package PARTIE_A.modeles;
 
 import java.util.Random;
 
@@ -16,7 +16,7 @@ public class CanardConfus extends CanardEau {
     }
 
     public void migraine() {
-        System.out.println(this.getSurnom() + " se tient la tête... COIN. COIN.");
+        System.out.println(this.getSurnom() + " se tient la tete... COIN. COIN.");
         this.enrage = true;
     }
 
@@ -30,7 +30,7 @@ public class CanardConfus extends CanardEau {
     public void attaquer(CanardDeCombat cible) {
 
         if (random.nextInt(4) == 0) {
-            System.out.println(this.getSurnom() + " est confus ! Il se cogne la tête... Coin coin ?");
+            System.out.println(this.getSurnom() + " est confus ! Il se cogne la tete... Coin coin ?");
 
             super.attaquer(this);
         } else {

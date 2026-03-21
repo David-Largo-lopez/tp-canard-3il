@@ -3,7 +3,7 @@ package PARTIE_A.modeles;
 public class CanardPlante extends CanardDeCombat {
 
     public CanardPlante(String surnom, int pvMax, int atk) {
-        super("Canard Végétal", pvMax, atk);
+        super("Canard Vegetal", pvMax, atk);
         this.setSurnom(surnom);
     }
 
@@ -19,7 +19,7 @@ public class CanardPlante extends CanardDeCombat {
     public void regenerer() {
         int soin = (int) (this.getPvMax() * 0.10);
         this.soignerDe(soin);
-        System.out.println(this.getSurnom() + " utilise Synthèse et récupère " + soin + " PV ! (PV: "
+        System.out.println(this.getSurnom() + " utilise Synthese et recupere " + soin + " PV ! (PV: "
                 + this.getPvActuels() + "/" + this.getPvMax() + ")");
     }
 

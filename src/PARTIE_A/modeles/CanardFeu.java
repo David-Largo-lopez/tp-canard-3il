@@ -8,7 +8,7 @@ public class CanardFeu extends CanardDeCombat {
         this.setSurnom(surnom);
 
         if (intensiteFlamme < 0.8 || intensiteFlamme > 1.5) {
-            throw new IllegalArgumentException("L'intensité doit être comprise entre 0.8 et 1.5");
+            throw new IllegalArgumentException("L'intensite doit etre comprise entre 0.8 et 1.5");
         }
         this.intensiteFlamme = intensiteFlamme;
     }
@@ -50,6 +50,6 @@ public class CanardFeu extends CanardDeCombat {
 
     @Override
     public String toString() {
-        return super.toString() + " [Intensité: " + this.intensiteFlamme + "]";
+        return super.toString() + " [Intensite: " + this.intensiteFlamme + "]";
     }
 }

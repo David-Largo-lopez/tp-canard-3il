@@ -18,7 +18,6 @@ public class CanardEau extends CanardDeCombat {
         return "Eau";
     }
 
-    
     @Override
     public double etreAttaqueePar(CanardFeu attaquant) {
         return 0.5;
@@ -34,7 +33,6 @@ public class CanardEau extends CanardDeCombat {
         return 2.0;
     }
 
-    
     @Override
     public void attaquer(CanardDeCombat cible) {
         double mult = cible.etreAttaqueePar(this);

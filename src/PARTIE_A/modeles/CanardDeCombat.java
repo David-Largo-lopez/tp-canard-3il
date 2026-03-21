@@ -37,7 +37,7 @@ public abstract class CanardDeCombat implements Soignable, Combattant {
 
         this.pvActuels = Math.max(0, this.pvActuels - degats);
         System.out.println(
-                this.surnom + " subit " + degats + " dégâts ! (PV: " + this.pvActuels + "/" + this.pvMax + ")");
+                this.surnom + " subit " + degats + " dégats ! (PV: " + this.pvActuels + "/" + this.pvMax + ")");
     }
 
     public void soigner() {
@@ -87,7 +87,7 @@ public abstract class CanardDeCombat implements Soignable, Combattant {
         System.out.println(this.surnom + " attaque " + cible.getSurnom() + " !");
         cible.subirDegats(this.atk);
     }
-    
+
     protected void soignerDe(int montant) {
         if (montant > 0) {
             this.pvActuels = Math.min(this.pvMax, this.pvActuels + montant);
@@ -112,5 +112,4 @@ public abstract class CanardDeCombat implements Soignable, Combattant {
         return 1.0;
     }
 
-    
 }
